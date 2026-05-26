@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CCCC Click Flow Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage-wrap" aria-label="Click flow simulator">
+        <div class="stage-toolbar">
+          <div>
+            <strong id="stateTitle">Ready</strong>
+            <span id="stateHint">Press Run to start the local simulation.</span>
+          </div>
+          <div class="toolbar-actions">
+            <button id="runBtn" type="button">Run</button>
+            <button id="stepBtn" type="button">Step</button>
+            <button id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div id="stage" class="stage">
+          <img id="scene" alt="Current simulated screen" src="../docs/cccc-01.jpeg">
+          <div id="overlay" class="overlay"></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section class="panel-section">
+          <h2>Run Settings</h2>
+          <label class="field">
+            <span>Speed</span>
+            <input id="speed" type="range" min="250" max="1800" step="50" value="850">
+          </label>
+          <label class="field">
+            <span>Deploy pattern</span>
+            <select id="pattern">
+              <option value="edge">Outer edge</option>
+              <option value="corner">Corners</option>
+              <option value="random">Random field</option>
+            </select>
+          </label>
+          <label class="check">
+            <input id="autoHome" type="checkbox" checked>
+            <span>Return home after deployment</span>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <h2>Cards</h2>
+          <div id="cards" class="cards"></div>
+        </section>
+
+        <section class="panel-section log-section">
+          <h2>Event Log</h2>
+          <ol id="log" class="log"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
