@@ -119,6 +119,20 @@ button.primary {
   user-select: none;
 }
 
+.paint-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage.painting .paint-canvas,
+.stage.erasing .paint-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -211,6 +225,35 @@ button.primary {
   align-items: center;
 }
 
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.tool-row button {
+  min-width: 0;
+  padding: 8px 6px;
+}
+
+.tool-row button.active {
+  border-color: var(--accent);
+  background: #204f35;
+}
+
+.brush-field {
+  margin-bottom: 8px;
+}
+
+.mini-note {
+  min-height: 34px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 .cards {
   display: grid;
   gap: 8px;
@@ -230,6 +273,10 @@ button.primary {
 
 .card-row.active {
   border-color: var(--accent);
+}
+
+.card-row.selected {
+  background: #263d31;
 }
 
 .card-row.done {

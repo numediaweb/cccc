@@ -23,6 +23,7 @@
 
         <div id="stage" class="stage">
           <img id="scene" alt="Current simulated screen" src="../docs/cccc-01.jpeg">
+          <canvas id="paintCanvas" class="paint-canvas" aria-label="Painted placement area"></canvas>
           <div id="overlay" class="overlay"></div>
         </div>
       </section>
@@ -37,6 +38,7 @@
           <label class="field">
             <span>Deploy pattern</span>
             <select id="pattern">
+              <option value="painted">Painted area</option>
               <option value="edge">Outer edge</option>
               <option value="corner">Corners</option>
               <option value="random">Random field</option>
@@ -46,6 +48,21 @@
             <input id="autoHome" type="checkbox" checked>
             <span>Return home after deployment</span>
           </label>
+        </section>
+
+        <section class="panel-section">
+          <h2>Placement Brush</h2>
+          <div class="tool-row" role="group" aria-label="Placement brush tools">
+            <button id="paintBtn" type="button">Paint</button>
+            <button id="eraseBtn" type="button">Erase</button>
+            <button id="viewBtn" type="button">View</button>
+            <button id="clearPaintBtn" type="button">Clear</button>
+          </div>
+          <label class="field brush-field">
+            <span>Brush size</span>
+            <input id="brushSize" type="range" min="18" max="120" step="2" value="54">
+          </label>
+          <p id="brushHint" class="mini-note">Go to the Battle screen, choose Paint, then drag on the field.</p>
         </section>
 
         <section class="panel-section">
